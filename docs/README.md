@@ -3,11 +3,12 @@
 ## Portfolio-level documents
 - [Portfolio charter](PORTFOLIO_CHARTER.md) — mission, rationale, boundaries, and governance.
 - [Portfolio roadmap](PORTFOLIO_ROADMAP.md) — proposed sequence, gates, and dependencies.
+- [Composition architecture](COMPOSITION_ARCHITECTURE.md) — constraints for future cross-project reuse and integration.
 - [Documentation standard](DOCUMENTATION_STANDARD.md) — required content, status labels, and change control.
 - [Project document template](templates/PROJECT_DOCUMENT_TEMPLATE.md) — reusable structure.
 
 ## Project documentation
-Each project has four documents: brief, initial design, development plan, and operations runbook.
+Each project has four lifecycle documents (brief, initial design, development plan, operations runbook) and a fifth technical specification covering domain contracts and verification.
 
 | Project | Directory |
 |---|---|
@@ -18,4 +19,4 @@ Each project has four documents: brief, initial design, development plan, and op
 | Image Compute Engine | [image-engine](projects/image-engine/) |
 | Embedded Real-Time Controller | [embedded-controller](projects/embedded-controller/) |
 
-Read the portfolio charter and documentation standard first. For each project, read its brief, design, development plan, and runbook in order. A runbook is a planned operational contract until implementation and verification evidence exist.
+For each project, read the brief, design, development plan, runbook, and domain-contract/verification specification. The latter is a proposed technical contract until decisions are accepted and implementation evidence exists. A runbook is a planned operational contract until implementation and verification evidence exist.
