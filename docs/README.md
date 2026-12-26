@@ -11,7 +11,7 @@
 
 ## Priority project handbooks
 
-Each priority project has a coordinated handbook covering brief, architecture, development/verification, operations, domain contracts, discovery/alternatives, and decision history. Additional G0 execution artifacts make evidence collection reproducible; they do not imply that either gate has passed.
+Each priority project has eight documents (`00`–`07`): brief, architecture, development/verification, operations, domain contracts, discovery/alternatives, decision history, and a dedicated G0 execution artifact. The G0 artifacts make evidence collection reproducible; they do not imply that either gate has passed.
 
 | Project | Priority | Status | Handbook and G0 execution artifact |
 |---|---:|---|---|
