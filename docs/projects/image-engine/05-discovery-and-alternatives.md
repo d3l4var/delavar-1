@@ -1,70 +1,84 @@
-# Image Compute Engine — Discovery and Alternatives
+# Image Compute Engine — Discovery, Alternatives, and G0 Decision
 
-- Status: Proposed discovery plan
-- Gate: G0 — not yet passed
-- Related: 00-project-brief.md through 04-domain-contracts-and-verification.md; ../../DISCOVERY_REGISTER.md
+- Status: Active discovery plan
+- Gate: G0 pending
+- Priority: 2
+- Review date: 2026-12-26
 
-## Problem hypothesis
+## 1. Hypothesis
 
-A Python image-processing workflow may contain computational kernels whose runtime or memory behavior is a demonstrated bottleneck. A native implementation can help, but conversion, copying, allocation, packaging, and FFI overhead can erase kernel-level gains.
+An existing Python image pipeline has a measured CPU or memory bottleneck in a specific operation. A small Rust kernel could improve end-to-end behavior enough to justify native packaging and FFI maintenance. This is not yet validated.
 
-**Hypothesis, not validated fact:** a small Rust core exposed to Python can improve selected kernels while preserving a safe, convenient Python API.
+## 2. Required workload packet
 
-## Candidate user and first scenario
+Before choosing a kernel, capture:
+- Python package/runtime versions and current implementation.
+- Representative input files or privacy-safe fixtures with checksums.
+- Width, height, channel order, dtype, strides, image count, and batch distribution.
+- Full pipeline timing and profile showing the operation's contribution.
+- Throughput/latency target and acceptable numeric differences.
+- Peak memory, copy behavior, thread count, and execution environment.
+- Data ownership, privacy, licensing, and retention constraints.
 
-Candidate user: a Python developer processing batches of images with a repeatable workload. Candidate scenario must identify a real pipeline, image dimensions/formats, throughput target, acceptable numeric differences, and current baseline. No particular filter or transform is selected yet.
+A synthetic benchmark alone cannot pass G0.
 
-## Standalone deliverable
+## 3. Alternatives
 
-A focused Rust library with a small Python binding, strict image/buffer layout validation, deterministic kernels, stable exception mapping, and reproducible wheels for a declared platform matrix. Start with one or two kernels, not a general image framework.
-
-## Alternatives
-
-| Alternative | Strength | Why build/why not |
+| Alternative | When preferred | Comparison focus |
 |---|---|---|
-| NumPy vectorization | Mature, low integration cost | First baseline; sufficient for many pixel operations |
-| Pillow / OpenCV | Broad, optimized, maintained functionality | Prefer when an existing operation meets requirements |
-| Numba / Cython | Native acceleration with Python-oriented workflow | Compare before adding a Rust/FFI boundary |
-| Existing Rust image crates | Reuse optimized codecs and kernels | Prefer rather than reimplementing established algorithms |
-| Custom Rust + PyO3 | Memory safety and control over focused native kernels | Justified only by a measured gap and acceptable packaging burden |
+| NumPy vectorization | Operation maps efficiently to array primitives | Copies, memory bandwidth, code clarity |
+| Pillow | Standard image transforms and file-oriented operations | Existing optimized implementation, semantics |
+| OpenCV | Broad optimized computer-vision/image primitives | Build size, threading, channel/color conventions |
+| Numba | Python-compatible numeric loops benefit from JIT | Warm-up, deployment, supported operations |
+| Cython | Stable Python extension with typed loops | Build complexity and maintainability |
+| Existing Rust crates | A crate already provides the required operation | API/semantics, dependency health |
+| Custom Rust + PyO3 | Existing options miss measured requirements | End-to-end gain, safety, packaging burden |
 
-## Differentiation test
+Compare at least two credible alternatives plus the current baseline using the same inputs and semantic contract.
 
-Use identical input/output semantics and fixtures for NumPy/Pillow/OpenCV or the current production baseline and Rust. Measure kernel-only and end-to-end time, allocation count, copy volume, peak memory, packaging friction, and correctness. A kernel-only speedup is insufficient if the Python call path is slower.
+## 4. Feasibility spike
 
-## Feasibility spike
+1. Select one profiled operation.
+2. Write a clear Python reference and golden fixture suite.
+3. Define exact pixel/layout/rounding/alpha semantics.
+4. Implement one safe Rust function and one PyO3 binding.
+5. Test ownership, buffer lifetime, invalid metadata, overflow, and exception mapping.
+6. Benchmark kernel-only and end-to-end, including conversions, FFI, copies, allocations, and peak memory.
+7. Build and install a wheel in a clean environment on one initial target.
 
-1. Select a real bottleneck and exact kernel semantics (format, channels, alpha, color space, rounding).
-2. Build a simple Python reference implementation and golden fixtures.
-3. Implement the same operation in safe Rust and expose one PyO3 function.
-4. Test contiguous and strided buffers, invalid dimensions, overflow, insufficient length, and lifetime/ownership.
-5. Measure borrowed versus copied input and output, GIL policy, and allocation overhead.
-6. Build/install a wheel in a clean environment on one target platform before expanding the matrix.
+No SIMD, GPU, unsafe zero-copy, or second kernel during this spike unless the workload makes it unavoidable and the ADR explains why.
 
-## Metrics and acceptance hypotheses
+## 5. Measurements and reporting
 
-- Differential output matches exact or explicitly defined tolerance.
-- Malformed buffers fail safely before pointer access or allocation overflow.
-- End-to-end throughput improves by an agreed amount on the actual workload, or memory use/latency improves in another measurable way.
-- No dangling views or undocumented mutation/copy behavior.
-- Packaging and installation are reproducible for every declared target.
+Report:
+- baseline and candidate output equivalence;
+- p50/p95 operation and full-pipeline latency;
+- images/sec or pixels/sec;
+- peak resident memory;
+- allocations and bytes copied;
+- CPU utilization and thread count;
+- build/install time and wheel size;
+- environment and raw benchmark artifacts.
 
-The minimum meaningful speedup and supported target matrix are open decisions.
+Use warm-ups and repeated runs. Control thread pools. State whether timing includes decode/encode and file I/O. Never compare a native kernel to a Python implementation with different output semantics.
 
-## Risks and constraints
+## 6. G0 exit checklist
 
-Unsafe buffer access can cause memory corruption. Pixel semantics differ between libraries. GIL release is safe only when Python objects are not accessed. ABI/wheel support increases maintenance. Benchmark fairness requires equivalent semantics, warmed runs, controlled thread counts, and reporting distributions.
+- [ ] Actual workload and user/consumer identified.
+- [ ] Profile proves selected kernel is a material bottleneck.
+- [ ] Representative privacy-safe fixture and checksum exist.
+- [ ] Exact pixel and numeric semantics documented.
+- [ ] Current baseline and at least two alternatives compared fairly.
+- [ ] PyO3 spike validates ownership, lifetime, errors, and GIL policy.
+- [ ] End-to-end benefit meets agreed threshold or another measurable benefit accepted.
+- [ ] Clean wheel build/install verified for initial target.
+- [ ] Safety, licensing, maintenance, and platform constraints reviewed.
+- [ ] ADR records technology and buffer contract decision.
 
-## Open decisions
+## 7. Stop / narrow conditions
 
-- What actual workload is slow, and how is the bottleneck profiled?
-- Which one or two kernels matter?
-- Which pixel formats and color spaces are required?
-- Must the API accept arbitrary NumPy strides, or may it require contiguous buffers?
-- What Python/OS/architecture matrix is necessary?
-- Is Rust/PyO3 better than Numba/Cython for this case?
-- What performance or memory improvement justifies long-term binding maintenance?
+Prefer existing NumPy/Pillow/OpenCV/Numba/Cython functionality if it meets the target with lower cost. Stop if the bottleneck is I/O, decoding, orchestration, or memory copies rather than the selected kernel. Narrow to a single operation if only one dominates. Do not introduce unsafe code to chase a marginal speedup.
 
-## G0 outcome
+## 8. G0 outcome
 
-**Pending.** No Rust kernel is approved until the Python baseline and real bottleneck are measured.
+**Pending.** No production kernel, platform promise, or performance claim is approved by this document.

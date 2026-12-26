@@ -1,70 +1,78 @@
-# Knowledge Graph Engine — Discovery and Alternatives
+# Knowledge Graph Engine — Discovery, Alternatives, and G0 Decision
 
-- Status: Proposed discovery plan
-- Gate: G0 — not yet passed
-- Related: 00-project-brief.md through 04-domain-contracts-and-verification.md; ../../DISCOVERY_REGISTER.md
+- Status: Active discovery plan
+- Gate: G0 pending
+- Priority: 1
+- Review date: 2026-12-26
 
-## Problem hypothesis
+## 1. Hypothesis
 
-Some datasets contain relationships that are awkward to answer with fixed joins or nested documents, especially when users need multi-hop traversal, provenance, or explainable paths.
+A specific consumer needs multi-hop relationship queries and provenance that are awkward or costly in its current representation. An immutable graph library may improve clarity and reproducibility. This remains unvalidated.
 
-**Hypothesis, not validated fact:** a small immutable graph/query core can make these relationships easier to inspect and transform for a specific dataset.
+## 2. Required discovery packet
 
-## Candidate user and first scenario
+Before implementation, attach:
+- Dataset owner, origin, license, privacy classification, retention rules, refresh cadence.
+- Dataset dimensions: nodes/entities, assertions, degree distribution, literal sizes, update rate.
+- At least 10 representative queries (or a justified smaller catalogue), expected outputs, and query frequency.
+- One primary consuming workflow and the cost of the current approach.
+- A sanitized, versioned fixture with checksum and source-lineage mapping.
+- Baseline code/commands and environment.
 
-Candidate users: developers or analysts working with linked entities such as dependencies, assets, people/organizations, or knowledge records. These are candidate domains, not selected requirements. Identify an actual dataset, ownership/privacy constraints, expected query patterns, and update frequency before choosing a model.
+Do not substitute a synthetic benchmark for a real workload. Synthetic fixtures may supplement edge-case tests only.
 
-## Standalone deliverable
+## 3. Alternatives comparison
 
-An in-memory graph library/CLI that validates normalized triples, supports a deliberately small query surface (patterns, filters, joins, bounded traversal), preserves provenance, and imports/exports a documented interchange format. No database or graph server in the first release.
-
-## Alternatives
-
-| Alternative | Strength | Why build/why not |
+| Option | Choose when | Measure/inspect |
 |---|---|---|
-| Relational database + recursive CTEs | Mature transactions, indexing, SQL ecosystem | Best when relationships and query paths are bounded and relational fit is adequate |
-| RDF stores / SPARQL engines | Standards, semantics, mature graph tooling | Prefer when interoperability, RDF semantics, or standards compliance are required |
-| Property-graph database / Cypher | Rich graph traversal and operational tooling | Prefer for large, shared, persistent, frequently queried graphs |
-| In-memory graph libraries | Fast experimentation, simple deployment | Prefer if a library already meets the workload and provenance requirements |
-| Custom immutable core | Control over data semantics and bounded functional API | Justified only by a specific learning/reuse goal or a demonstrated gap in alternatives |
+| SQL recursive CTE (SQLite/PostgreSQL) | Existing relational data, transactional updates, bounded recursive queries | Query complexity, indexes, explain plans, lineage schema |
+| RDF store + SPARQL | RDF semantics/interoperability/ontology ecosystem required | Standards coverage, query features, operations, data conversion |
+| Property graph + Cypher | Persistent shared graph and rich traversal are core workload | Operational overhead, traversal latency, indexing |
+| Existing in-memory graph library | Data fits process memory and library semantics fit | API fit, maintenance, provenance extension cost |
+| Custom Clojure immutable core | Existing options fail a demonstrated requirement or learning/reuse goal is explicitly valued | Correctness, clarity, memory, latency, maintenance |
 
-## Differentiation test
+Compare at least two credible options using the same fixture and query suite. The simplest adequate option should win even if it is not Clojure.
 
-Model the same representative dataset and query suite using the simplest credible baseline (for example SQLite recursive CTEs or an existing graph library) and the proposed core. Compare query expressiveness, implementation complexity, provenance preservation, memory, latency, and import/export correctness. Do not build a generic graph database.
+## 4. Feasibility spike
 
-## Feasibility spike
+Time-box the spike. Implement only:
+1. Input validation for a documented fixture.
+2. Immutable graph construction.
+3. One triple-pattern query and one conjunctive join.
+4. One bounded traversal with cycles.
+5. Provenance retained through query result.
+6. Differential comparison against a simple reference/baseline.
 
-1. Obtain a small, license-compatible, representative fixture with documented provenance.
-2. Define entity identity, predicate direction, literal datatypes/language tags, duplicate and conflict semantics.
-3. Implement pattern matching and one bounded traversal with cycle detection.
-4. Preserve source identifiers through import, transformation, and export.
-5. Test malformed/oversized imports, partial-batch semantics, and traversal limits.
-6. Compare query complexity and resource use with a relational or established graph baseline.
+Do not implement persistence, server APIs, full SPARQL, ontology inference, or elaborate indexing in the spike.
 
-## Metrics and acceptance hypotheses
+## 5. Measurements
 
-- All source assertions are either imported or rejected with a stable reason; no silent drops.
-- Provenance survives the declared transformations and round-trip.
-- Traversal respects depth, visited-node, and result-count limits.
-- Query results are deterministic where the contract promises determinism.
-- The selected use case demonstrates at least one query that is materially clearer or more useful than its baseline.
+Record correctness first, then:
+- load time and records/sec;
+- peak resident memory and graph-size growth;
+- p50/p95 query latency for the agreed query mix;
+- traversal visited/result counts;
+- baseline query complexity and operational burden;
+- implementation size and dependency footprint.
 
-Dataset size, query latency, and memory thresholds remain open pending the actual fixture.
+Capture CPU, OS, JDK, Clojure version, JVM flags, fixture hash, warm-up, repetitions, and raw output. Do not publish numeric thresholds until the dataset and consumer agree on them.
 
-## Risks and constraints
+## 6. G0 exit checklist
 
-Identity normalization and literal semantics are difficult to retrofit. A lightweight custom model must not be marketed as RDF-compatible unless it passes relevant conformance tests. Traversal can explode on high-degree graphs. Provenance may contain sensitive or licensed source data. Persistence and indexes should follow measured needs, not precede them.
+- [ ] Consumer and problem validated.
+- [ ] Dataset owner/license/privacy/retention documented.
+- [ ] Sanitized representative fixture and checksum committed or securely referenced.
+- [ ] Query catalogue and expected outputs reviewed.
+- [ ] Identity, literal, duplicate, conflict, provenance, and atomicity semantics decided.
+- [ ] At least two alternatives compared on equivalent workloads.
+- [ ] Feasibility spike passes correctness and resource-bound tests.
+- [ ] Success thresholds and stop conditions accepted.
+- [ ] Technology and boundary decision recorded in ADR.
 
-## Open decisions
+## 7. Stop / narrow conditions
 
-- What actual dataset and consuming workflow justify a graph model?
-- Is RDF compatibility required, or is a deliberately smaller triple model acceptable?
-- What is the baseline: SQL recursive queries, an existing library, or a graph database?
-- How are duplicate and contradictory assertions represented?
-- What is the minimum provenance contract?
-- Is Clojure materially valuable for the core, and is Python ingestion actually required?
-- What scale/query profile justifies persistence or indexing?
+Stop or choose an existing tool if SQL/RDF/property-graph tooling satisfies the use case with lower total cost. Narrow scope if only one query family is required. Do not proceed if dataset licensing/privacy is unresolved, provenance cannot be retained lawfully, or bounded execution cannot be guaranteed.
 
-## G0 outcome
+## 8. G0 outcome
 
-**Pending.** Do not add a storage engine or public query language until a representative dataset proves the need.
+**Pending.** No production implementation or technology lock is authorized by this document.
