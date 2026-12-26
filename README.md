@@ -1,1 +1,40 @@
-# delavar-
+# Delavar Engineering Lab
+
+A portfolio of independent, reusable engineering projects designed to explore programming paradigms, build production-quality components, and combine proven capabilities in larger systems.
+
+**Current status:** documentation foundation. The six project tracks are proposals, not implemented or production-ready software.
+
+## Mission
+
+Build real, independently useful software that turns architectural ideas and programming paradigms into reusable engineering assets. Each project must be understandable, testable, operable, and consumable through an explicit interface.
+
+## Project portfolio
+
+| Project | Primary paradigms | Candidate implementation | Reusable asset |
+|---|---|---|---|
+| DevOps Automation Engine | Scripting, object-oriented | Python | Declarative pipeline runner and plugin contract |
+| Business Rule Engine | Logic, object-oriented integration | Prolog + Python or Java | Explainable rule evaluation service |
+| Distributed Compute Lab | Concurrent, functional | Elixir/Erlang; Go comparison | Supervised workers and message-processing patterns |
+| Knowledge Graph Engine | Functional, logic-oriented querying, scripting | Clojure; Python ingestion tools | Immutable graph query and traversal library |
+| Image Compute Engine | Imperative, functional, FFI | Rust + Python/PyO3 | High-performance image-processing core |
+| Embedded Real-Time Controller | Imperative, concurrent | C or Rust; target selected during discovery | Deterministic task and hardware abstraction patterns |
+
+## Documentation lifecycle
+
+Every project has four required documents: project brief, initial design, development plan, and operations runbook. See the [documentation map](docs/README.md).
+
+## Working principles
+
+- Keep projects independently buildable and useful.
+- Standardize contracts at boundaries; do not force identical internal technologies.
+- Prefer the simplest integration that satisfies a measured requirement.
+- Do not introduce distributed infrastructure, databases, containers, or extra languages without a documented need.
+- Treat security, tests, observability, and documentation as product requirements.
+- Mark assumptions, proposals, and verified implementation facts distinctly.
+- Integrate projects only after standalone acceptance and an explicit integration use case.
+
+## Status and next steps
+
+See the [portfolio charter](docs/PORTFOLIO_CHARTER.md), [roadmap](docs/PORTFOLIO_ROADMAP.md), and project-specific documents.
+
+No software implementation, benchmark result, deployment, or integration is claimed by this documentation-only foundation.
