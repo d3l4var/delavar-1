@@ -1,7 +1,7 @@
 # DevOps Automation Engine — Discovery and Alternatives
 
-- Status: Proposed discovery plan
-- Gate: G0 — not yet passed
+- Status: Proposed discovery plan; repository evidence reviewed
+- Gate: G0 — not passed
 - Related: 00-project-brief.md through 04-domain-contracts-and-verification.md; ../../DISCOVERY_REGISTER.md
 
 ## Problem hypothesis
@@ -56,6 +56,64 @@ Thresholds for startup overhead, config complexity, and supported platforms rema
 
 Executable configuration is a code-execution boundary. Default to trusted local definitions, explicit executable allowlists, controlled environment inheritance, bounded output, process-tree termination, and no implicit secret interpolation. Retries must be opt-in and limited to steps declared idempotent. Cross-platform process semantics need separate evidence.
 
+## Repository workflow audit — 2026-12-26
+
+This is a read-only inspection of the repositories visible through the connected GitHub account. It establishes repository facts, not execution/test results.
+
+### Yadavar
+
+- `backend/package.json` already defines `typecheck`, `lint`, `test`, `test:e2e`, and a `test:all` composition.
+- `frontend/package.json` defines `build`, `typecheck`, and Playwright E2E commands.
+- `scripts/deploy-local.sh` performs lockfile-aware dependency installation, Prisma generation, backend typecheck/build, frontend build, service restart, and HTTP health checks. It deliberately does not apply migrations.
+- `scripts/deploy.sh` delegates to the canonical local deploy script; separate provisioning/sync scripts are documented for initial setup.
+- `scripts/migration-drill.sh` creates a scratch database, applies migrations around representative data, and checks row preservation.
+- `scripts/scenario-audit.mjs` is a purpose-built end-to-end journey runner against a live deployment; it creates a throwaway account, exercises product flows, records per-journey outcomes, and exits non-zero on failure.
+
+Evidence links:
+- [Backend package scripts](https://github.com/d3l4var/yadavar/blob/main/backend/package.json)
+- [Frontend package scripts](https://github.com/d3l4var/yadavar/blob/main/frontend/package.json)
+- [Local deployment script](https://github.com/d3l4var/yadavar/blob/main/scripts/deploy-local.sh)
+- [Scenario audit](https://github.com/d3l4var/yadavar/blob/main/scripts/scenario-audit.mjs)
+- [Migration drill](https://github.com/d3l4var/yadavar/blob/main/scripts/migration-drill.sh)
+
+Interpretation: there is real automation, but it is intentionally domain- and environment-specific. The current evidence does not show that a generic DAG runner would improve it; a generic wrapper could obscure important safety decisions such as migration separation, deployment target, and health verification.
+
+### Baaravar
+
+- The root `Makefile` provides named local tasks for Go build, frontend build, serve, unit/race tests, browser E2E, vet/format checks, migration, health, backup, release, desktop build, packaging, and cleanup.
+- `.github/workflows/ci.yml` already orchestrates multiple CI jobs: Go race tests, frontend build and browser E2E, desktop smoke testing under Xvfb, package build/install/health verification, and secret scanning.
+- `frontend/package.json` exposes its own build, Jalali date check, and Playwright E2E scripts.
+
+Evidence links:
+- [Makefile](https://github.com/d3l4var/baaravar/blob/main/Makefile)
+- [CI workflow](https://github.com/d3l4var/baaravar/blob/main/.github/workflows/ci.yml)
+- [Frontend package scripts](https://github.com/d3l4var/baaravar/blob/main/frontend/package.json)
+
+Interpretation: Make plus GitHub Actions already cover local task discovery and hosted orchestration. The pipeline is complex, but the inspected configuration does not establish a missing generic execution engine. Reimplementing it would add another layer to maintain.
+
+### Clipavar availability limitation
+
+A repository search for `clipavar` under the connected `d3l4var` GitHub account returned no repository. This is an access/discovery limitation, not evidence that the project has no automation. No conclusions about Clipavar's actual workflow are included in this audit.
+
+## Evidence-based assessment
+
+The inspected repositories demonstrate repeated automation needs, but they currently use established primitives effectively:
+- package scripts for language-specific tasks;
+- Make for discoverable local commands;
+- shell scripts for deployment and operational procedures;
+- GitHub Actions for hosted CI and multi-job orchestration;
+- purpose-built scenario and migration drills where domain-specific semantics matter.
+
+No verified pain point currently justifies replacing or wrapping these mechanisms with a custom general-purpose task runner. In particular, there is no evidence yet that a typed DAG, universal step contract, or custom process supervisor would reduce maintenance or improve safety in these repositories.
+
+## Provisional G0 decision
+
+**Narrow and defer the general-purpose runner. G0 is not passed.**
+
+Do not start a production implementation or introduce a new configuration language now. Preserve the learning objective as a bounded comparative spike only if a concrete unmet need appears. A future proposal must identify a specific workflow that cannot be handled cleanly by Make/Taskfile, package scripts, existing CI, or a small domain-specific script, and must show measurable improvement in authoring cost, failure diagnosis, safety, or portability.
+
+The next useful evidence is a workflow audit of Clipavar after its canonical GitHub repository/access is identified, plus a user-confirmed recurring cross-repository task that is genuinely painful today.
+
 ## Open decisions
 
 - Which actual repository/workflow is the first consumer?
@@ -67,4 +125,4 @@ Executable configuration is a code-execution boundary. Default to trusted local 
 
 ## G0 outcome
 
-**Pending.** Accept only after a real workflow is selected, alternatives are benchmarked for authoring/maintenance, and the safety spike passes. Otherwise narrow to a reusable validation/planning library or stop.
+**Pending / not passed.** The current repository audit supports deferring a generic runner. Reopen only when a specific unmet workflow and measurable advantage over existing tools are demonstrated.
