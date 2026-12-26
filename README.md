@@ -2,7 +2,9 @@
 
 A portfolio of independent, reusable engineering projects designed to explore programming paradigms, build production-quality components, and combine proven capabilities in larger systems.
 
-**Current status:** documentation foundation. The six project tracks are proposals, not implemented or production-ready software.
+**Current status:** documentation foundation and active discovery. The six project tracks are proposals, not implemented or production-ready software.
+
+**Current focus:** Knowledge Graph Engine (priority 1) and Image Compute Engine (priority 2). Both remain behind their G0 evidence gates; this priority does not claim implementation approval.
 
 ## Mission
 
@@ -10,18 +12,18 @@ Build real, independently useful software that turns architectural ideas and pro
 
 ## Project portfolio
 
-| Project | Primary paradigms | Candidate implementation | Reusable asset |
-|---|---|---|---|
-| DevOps Automation Engine | Scripting, object-oriented | Python | Declarative pipeline runner and plugin contract |
-| Business Rule Engine | Logic, object-oriented integration | Prolog + Python or Java | Explainable rule evaluation service |
-| Distributed Compute Lab | Concurrent, functional | Elixir/Erlang; Go comparison | Supervised workers and message-processing patterns |
-| Knowledge Graph Engine | Functional, logic-oriented querying, scripting | Clojure; Python ingestion tools | Immutable graph query and traversal library |
-| Image Compute Engine | Imperative, functional, FFI | Rust + Python/PyO3 | High-performance image-processing core |
-| Embedded Real-Time Controller | Imperative, concurrent | C or Rust; target selected during discovery | Deterministic task and hardware abstraction patterns |
+| Project | Priority | Primary paradigms | Candidate implementation | Reusable asset |
+|---|---:|---|---|---|
+| Knowledge Graph Engine | 1 | Functional, logic-oriented querying, scripting | Clojure core; Python ingestion through a language-neutral interface | Immutable graph query and traversal library |
+| Image Compute Engine | 2 | Imperative, functional, FFI | Rust + Python/PyO3 | High-performance image-processing core |
+| DevOps Automation Engine | Deferred | Scripting, object-oriented | Python | Declarative pipeline runner and plugin contract |
+| Business Rule Engine | Deferred | Logic, object-oriented integration | Prolog + Python or Java | Explainable rule evaluation service |
+| Distributed Compute Lab | Deferred | Concurrent, functional | Elixir/Erlang; Go comparison | Supervised workers and message-processing patterns |
+| Embedded Real-Time Controller | Deferred | Imperative, concurrent | C or Rust; target selected during discovery | Deterministic task and hardware abstraction patterns |
 
 ## Documentation lifecycle
 
-Each project has four lifecycle documents (brief, initial design, development plan, operations runbook), a technical contract/verification specification, and a G0 discovery/alternatives record. See the [documentation map](docs/README.md) and [portfolio discovery register](docs/DISCOVERY_REGISTER.md).
+Each project has four lifecycle documents (brief, initial design, development plan, operations runbook), a technical contract/verification specification, and a G0 discovery/alternatives record. See the [documentation map](docs/README.md), [priority tracks](docs/PRIORITY_TRACKS.md), and [portfolio discovery register](docs/DISCOVERY_REGISTER.md).
 
 ## Working principles
 
@@ -36,6 +38,6 @@ Each project has four lifecycle documents (brief, initial design, development pl
 
 ## Status and next steps
 
-See the [portfolio charter](docs/PORTFOLIO_CHARTER.md), [roadmap](docs/PORTFOLIO_ROADMAP.md), [discovery register](docs/DISCOVERY_REGISTER.md), and [composition architecture](docs/COMPOSITION_ARCHITECTURE.md).
+See the [portfolio charter](docs/PORTFOLIO_CHARTER.md), [roadmap](docs/PORTFOLIO_ROADMAP.md), [priority tracks](docs/PRIORITY_TRACKS.md), [discovery register](docs/DISCOVERY_REGISTER.md), and [composition architecture](docs/COMPOSITION_ARCHITECTURE.md).
 
 No software implementation, benchmark result, deployment, or integration is claimed by this documentation-only foundation.
