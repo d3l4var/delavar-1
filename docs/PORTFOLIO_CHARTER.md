@@ -1,7 +1,7 @@
 # Portfolio Charter
 
 - Status: Proposed baseline
-- Version: 0.1.0
+- Version: 0.2.0
 - Last reviewed: 2026-12-26
 
 ## Rationale and mission
@@ -34,10 +34,10 @@ No gate may be skipped silently. Exceptions require a recorded decision.
 Independent by default; integrated by evidence. Standardize boundaries, not internal technologies. Prefer functional cores and imperative shells where useful. Use least privilege, secure defaults, reproducible builds, observable behavior, bounded resources, and explicit failure semantics. Performance claims require reproducible benchmarks.
 
 ## Repository strategy
-This repository coordinates the portfolio and holds canonical documentation. Implementations may live here or in independent repositories, decided per project through an architecture decision record. Avoid duplicated source code.
+This repository coordinates the portfolio and holds canonical documentation. Implementations may live here or in independent repositories, decided per project through an architecture decision record. Avoid duplicated source code. Cross-project integration follows [Composition Architecture](COMPOSITION_ARCHITECTURE.md) and does not create a shared deployment requirement.
 
 ## Status vocabulary
 Proposed, Accepted, Implemented, Verified, Deprecated. A proposal is not an implementation fact.
 
 ## Success measures
-All briefs/designs reviewed before implementation; standalone acceptance for each project; documented reusable interfaces; reproducible benchmarks where relevant; integrations covered by contract and failure tests; no unresolved critical security/data-loss issue at release; docs match code and deployment.
+All five project documents reviewed before implementation; standalone acceptance for each project; documented reusable interfaces; reproducible benchmarks where relevant; integrations covered by contract and failure tests; no unresolved critical security/data-loss issue at release; docs match code and deployment.
