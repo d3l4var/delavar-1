@@ -11,12 +11,12 @@
 
 ## Priority project handbooks
 
-Each priority project now has seven coordinated documents: project brief, initial architecture, development/verification plan, operations runbook, domain contracts, discovery/alternatives, and architecture decision log.
+Each priority project has a coordinated handbook covering brief, architecture, development/verification, operations, domain contracts, discovery/alternatives, and decision history. Additional G0 execution artifacts make evidence collection reproducible; they do not imply that either gate has passed.
 
-| Project | Priority | Status | Handbook |
+| Project | Priority | Status | Handbook and G0 execution artifact |
 |---|---:|---|---|
-| Knowledge Graph Engine | 1 | G0 pending; discovery first | [knowledge-graph](projects/knowledge-graph/) · [decision log](projects/knowledge-graph/06-decision-log.md) |
-| Image Compute Engine | 2 | G0 pending; discovery first | [image-engine](projects/image-engine/) · [decision log](projects/image-engine/06-decision-log.md) |
+| Knowledge Graph Engine | 1 | G0 pending; discovery first | [knowledge-graph](projects/knowledge-graph/) · [decision log](projects/knowledge-graph/06-decision-log.md) · [G0 experiment playbook](projects/knowledge-graph/07-g0-experiment-playbook.md) |
+| Image Compute Engine | 2 | G0 pending; discovery first | [image-engine](projects/image-engine/) · [decision log](projects/image-engine/06-decision-log.md) · [G0 workload capture](projects/image-engine/07-g0-workload-capture.md) |
 
 ## Remaining project documentation
 
@@ -31,4 +31,4 @@ The other four candidate projects retain their initial six-document proposals an
 
 ## Lifecycle and status rules
 
-Read the discovery record before accepting implementation scope. Both priority projects remain at G0: a complete handbook does not prove a workload, pass a feasibility test, or authorize production implementation. G0 requires real inputs, alternatives comparison, explicit domain/buffer decisions, reproducible spike evidence, and accepted success thresholds. Update the runbook only with commands and procedures verified against an actual implementation.
+Read the discovery record before accepting implementation scope. Both priority projects remain at G0: a complete handbook or experiment template does not prove a workload, pass a feasibility test, or authorize production implementation. G0 requires accepted real inputs, alternatives comparison, explicit domain/buffer decisions, reproducible spike evidence, and accepted success thresholds. Synthetic fixtures are for algorithm and boundary testing only; they cannot stand in for the consumer's workload. Update the runbook only with commands and procedures verified against an actual implementation.
