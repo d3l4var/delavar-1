@@ -21,7 +21,7 @@ Build real, independently useful software that turns architectural ideas and pro
 
 ## Documentation lifecycle
 
-Every project has four required documents: project brief, initial design, development plan, and operations runbook. See the [documentation map](docs/README.md).
+Every project has four lifecycle documents (brief, initial design, development plan, operations runbook) plus a technical contract and verification specification. See the [documentation map](docs/README.md).
 
 ## Working principles
 
@@ -35,6 +35,6 @@ Every project has four required documents: project brief, initial design, develo
 
 ## Status and next steps
 
-See the [portfolio charter](docs/PORTFOLIO_CHARTER.md), [roadmap](docs/PORTFOLIO_ROADMAP.md), and project-specific documents.
+See the [portfolio charter](docs/PORTFOLIO_CHARTER.md), [roadmap](docs/PORTFOLIO_ROADMAP.md), [composition architecture](docs/COMPOSITION_ARCHITECTURE.md), and project-specific documents.
 
 No software implementation, benchmark result, deployment, or integration is claimed by this documentation-only foundation.
