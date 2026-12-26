@@ -1,6 +1,6 @@
 # Portfolio Discovery Register
 
-- Status: Proposed discovery baseline
+- Status: Proposed discovery baseline; first repository workflow evidence added
 - Date: 2026-12-26
 - Scope: six candidate engineering projects
 - Decision rule: no implementation starts solely because a technology is interesting.
@@ -60,6 +60,20 @@ Choose one of: **Accept for G1**, **Narrow and re-discover**, **Replace technolo
 The current roadmap order is not yet validated. A sensible first comparison is DevOps Automation Engine versus Image Compute Engine: both can produce useful standalone artifacts and have relatively bounded first experiments. Rule Engine has strong paradigm-learning value but depends on a concrete policy domain. Distributed Compute and Knowledge Graph should first replace toy-only framing with representative workloads. Embedded should remain deferred until a specific board, scenario, and test setup are available.
 
 This is not an approval to start any of them. The first implementation candidate is selected only after Gate A and a feasibility spike.
+
+## Repository workflow evidence — 2026-12-26
+
+A read-only audit inspected the connected GitHub repositories `d3l4var/yadavar` and `d3l4var/baaravar`.
+
+- Yadavar has language-native package scripts, an explicit local deployment script, a separate migration drill, and a purpose-built live scenario audit. The scripts encode deployment and data-safety semantics that should not be hidden behind a generic runner.
+- Baaravar has a substantial root Makefile for local developer operations and a GitHub Actions workflow for Go race tests, frontend/E2E, desktop smoke testing, package verification, and secret scanning.
+- A search for a Clipavar repository under the connected `d3l4var` account returned no result. This is an access/discovery gap, not evidence that Clipavar lacks automation.
+
+### DevOps Automation Engine decision
+
+**Narrow and defer; G0 not passed.** These repositories prove that automation is useful, but they do not prove a gap in existing tools. Make, package scripts, shell, and GitHub Actions already cover the inspected use cases. No generic DAG runner should be implemented until a concrete workflow demonstrates measurable shortcomings in those alternatives.
+
+Detailed evidence and source links: [DevOps Automation Engine discovery](projects/devops-engine/05-discovery-and-alternatives.md).
 
 ## Project discovery records
 
