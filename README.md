@@ -14,8 +14,8 @@ Build real, independently useful software that turns architectural ideas and pro
 
 | Project | Priority | Primary paradigms | Candidate implementation | Reusable asset |
 |---|---:|---|---|---|
-| Knowledge Graph Engine | 1 | Functional, logic-oriented querying, scripting | Clojure core; Python ingestion through a language-neutral interface | Immutable graph query and traversal library |
-| Image Compute Engine | 2 | Imperative, functional, FFI | Rust + Python/PyO3 | High-performance image-processing core |
+| Knowledge Graph Engine | 1 | Functional, logic-oriented querying, scripting | Clojure core; optional Python ingestion through a language-neutral interface | Immutable graph query and traversal library |
+| Image Compute Engine | 2 | Imperative, functional, FFI | Rust + Python/PyO3 | Focused native image-processing kernels |
 | DevOps Automation Engine | Deferred | Scripting, object-oriented | Python | Declarative pipeline runner and plugin contract |
 | Business Rule Engine | Deferred | Logic, object-oriented integration | Prolog + Python or Java | Explainable rule evaluation service |
 | Distributed Compute Lab | Deferred | Concurrent, functional | Elixir/Erlang; Go comparison | Supervised workers and message-processing patterns |
@@ -23,7 +23,7 @@ Build real, independently useful software that turns architectural ideas and pro
 
 ## Documentation lifecycle
 
-Each project has four lifecycle documents (brief, initial design, development plan, operations runbook), a technical contract/verification specification, and a G0 discovery/alternatives record. See the [documentation map](docs/README.md), [priority tracks](docs/PRIORITY_TRACKS.md), and [portfolio discovery register](docs/DISCOVERY_REGISTER.md).
+All six candidates have initial briefs, architecture, development, operations, contract/verification, and discovery documents. The two priority projects additionally have expanded seven-document handbooks with architecture decision logs. See the [documentation map](docs/README.md), [priority tracks](docs/PRIORITY_TRACKS.md), and [portfolio discovery register](docs/DISCOVERY_REGISTER.md).
 
 ## Working principles
 
