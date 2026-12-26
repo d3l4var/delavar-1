@@ -12,6 +12,8 @@ This document records portfolio focus, not a waiver of evidence gates. Prioritiz
 The detailed seven-document handbooks are the source of truth for project-specific contracts and execution:
 - [Knowledge Graph Engine handbook](projects/knowledge-graph/)
 - [Image Compute Engine handbook](projects/image-engine/)
+- [Knowledge Graph G0 experiment playbook](projects/knowledge-graph/07-g0-experiment-playbook.md) — fixture evidence classes, query catalogue, SQL recursive-CTE baseline, parity rules, and run record.
+- [Image Compute G0 workload capture](projects/image-engine/07-g0-workload-capture.md) — pipeline profiling, pixel semantics, FFI safety checks, alternatives, and benchmark record.
 
 ## Priority order
 
