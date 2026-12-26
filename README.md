@@ -23,7 +23,7 @@ Build real, independently useful software that turns architectural ideas and pro
 
 ## Documentation lifecycle
 
-All six candidates have initial briefs, architecture, development, operations, contract/verification, and discovery documents. The two priority projects additionally have expanded seven-document handbooks with architecture decision logs. See the [documentation map](docs/README.md), [priority tracks](docs/PRIORITY_TRACKS.md), and [portfolio discovery register](docs/DISCOVERY_REGISTER.md).
+All six candidates have initial briefs, architecture, development, operations, contract/verification, and discovery documents. Each priority project has an eight-document handbook (`00`–`07`), including its decision log and dedicated G0 evidence-collection playbook. See the [documentation map](docs/README.md), [priority tracks](docs/PRIORITY_TRACKS.md), and [portfolio discovery register](docs/DISCOVERY_REGISTER.md).
 
 ## Working principles
 
