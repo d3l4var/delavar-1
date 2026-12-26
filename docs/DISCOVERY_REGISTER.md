@@ -1,8 +1,9 @@
 # Portfolio Discovery Register
 
-- Status: Proposed discovery baseline; first repository workflow evidence added
+- Status: Proposed discovery baseline; priority tracks selected for focused validation
 - Date: 2026-12-26
 - Scope: six candidate engineering projects
+- Active priority: Knowledge Graph Engine (1), Image Compute Engine (2)
 - Decision rule: no implementation starts solely because a technology is interesting.
 
 ## Purpose
@@ -42,24 +43,29 @@ Scores are provisional hypotheses on a 1–5 scale, not empirical measurements. 
 | Image Compute Engine | 4 | 4 | 4 | 3 | Kernel selection and measurable bottleneck |
 | Embedded Real-Time Controller | 3 | 5 | 2 | 5 | Board, scenario, equipment, safety envelope |
 
-These ratings are discussion aids only. Do not calculate a final roadmap from them until evidence is collected.
+These ratings are discussion aids only. Do not calculate a final roadmap from them until evidence is collected. The active priority order below reflects the project owner's current focus, not a claim that the scores prove one project is objectively superior.
+
+## Active priority decision — 2026-12-26
+
+1. **Knowledge Graph Engine — priority 1.** First validate a real graph dataset and query workflow. Compare recursive SQL and established graph/RDF tooling before accepting a custom immutable core. The first spike is intentionally limited to triple validation, pattern matching, provenance retention, and bounded traversal.
+2. **Image Compute Engine — priority 2.** First profile an actual Python image workload. Compare established Python/native alternatives before accepting Rust/PyO3. The first spike is one equivalent kernel with golden fixtures and end-to-end measurements.
+3. DevOps Automation Engine, Business Rule Engine, Distributed Compute Lab, and Embedded Real-Time Controller are deferred from active implementation priority.
+
+This order changes work focus only. Both priority projects remain G0 pending. See [Priority Engineering Tracks](PRIORITY_TRACKS.md) for detailed discovery tasks and exit criteria.
 
 ## Proposed G0 validation sequence
 
 ### Gate A — use-case validation
+
 For each project, write one primary user story, one concrete scenario, representative inputs, expected output, and a baseline alternative. Prefer an actual consumer in the user's own workflow or an identified external user over an invented persona.
 
 ### Gate B — feasibility spike
-Run the smallest experiment capable of invalidating the central technical assumption. Examples: process isolation and dry-run for DevOps; safe Prolog binding and timeout for rules; mailbox/backpressure behavior for actors; graph traversal against a real fixture; Rust/Python buffer ownership and equivalent-kernel benchmark; board/toolchain bring-up and timing instrumentation for embedded.
+
+Run the smallest experiment capable of invalidating the central technical assumption. For Knowledge Graph, use a real fixture to test graph semantics, provenance, pattern matching, and bounded traversal against a baseline. For Image Compute, profile a real bottleneck and test one equivalent Rust/Python kernel including buffer ownership and FFI overhead. Other projects retain their project-specific discovery plans.
 
 ### Gate C — decision
+
 Choose one of: **Accept for G1**, **Narrow and re-discover**, **Replace technology**, or **Defer/stop**. Record rationale, evidence, owner, and review trigger in an ADR or this register.
-
-## Preliminary sequencing hypothesis
-
-The current roadmap order is not yet validated. A sensible first comparison is DevOps Automation Engine versus Image Compute Engine: both can produce useful standalone artifacts and have relatively bounded first experiments. Rule Engine has strong paradigm-learning value but depends on a concrete policy domain. Distributed Compute and Knowledge Graph should first replace toy-only framing with representative workloads. Embedded should remain deferred until a specific board, scenario, and test setup are available.
-
-This is not an approval to start any of them. The first implementation candidate is selected only after Gate A and a feasibility spike.
 
 ## Repository workflow evidence — 2026-12-26
 
