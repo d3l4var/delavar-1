@@ -21,7 +21,7 @@ Build real, independently useful software that turns architectural ideas and pro
 
 ## Documentation lifecycle
 
-Every project has four lifecycle documents (brief, initial design, development plan, operations runbook) plus a technical contract and verification specification. See the [documentation map](docs/README.md).
+Each project has four lifecycle documents (brief, initial design, development plan, operations runbook), a technical contract/verification specification, and a G0 discovery/alternatives record. See the [documentation map](docs/README.md) and [portfolio discovery register](docs/DISCOVERY_REGISTER.md).
 
 ## Working principles
 
@@ -32,9 +32,10 @@ Every project has four lifecycle documents (brief, initial design, development p
 - Treat security, tests, observability, and documentation as product requirements.
 - Mark assumptions, proposals, and verified implementation facts distinctly.
 - Integrate projects only after standalone acceptance and an explicit integration use case.
+- Do not start implementation until G0 discovery has validated a real scenario and compared credible alternatives.
 
 ## Status and next steps
 
-See the [portfolio charter](docs/PORTFOLIO_CHARTER.md), [roadmap](docs/PORTFOLIO_ROADMAP.md), [composition architecture](docs/COMPOSITION_ARCHITECTURE.md), and project-specific documents.
+See the [portfolio charter](docs/PORTFOLIO_CHARTER.md), [roadmap](docs/PORTFOLIO_ROADMAP.md), [discovery register](docs/DISCOVERY_REGISTER.md), and [composition architecture](docs/COMPOSITION_ARCHITECTURE.md).
 
 No software implementation, benchmark result, deployment, or integration is claimed by this documentation-only foundation.
