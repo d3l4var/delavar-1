@@ -1,43 +1,35 @@
 # Portfolio Roadmap
 
-- Status: Proposed sequence; project order not approved
+- Status: Active discovery focus; implementation order remains gated by G0
 - Date: 2026-12-26
 
-This roadmap describes lifecycle gates and candidate work, not calendar commitments. The previous numbered project order is a hypothesis only. No project enters implementation until its G0 exit criteria are met and its brief is accepted.
+This roadmap describes lifecycle gates and candidate work, not calendar commitments. The active discovery order is Knowledge Graph Engine first and Image Compute Engine second. This is a prioritization decision, not an approval to implement either project. No project enters implementation until its G0 exit criteria are met and its brief is accepted.
 
-## Phase 0 — Discovery and selection
+## Phase 0 — Priority discovery and selection
 
-Complete the [portfolio discovery register](DISCOVERY_REGISTER.md) and the six project-specific discovery records.
+### Priority 1 — Knowledge Graph Engine
 
-For each candidate, validate a real user/consumer, concrete scenario, representative workload or hardware fixture, standalone value, credible alternatives, measurable success threshold, security/licensing/platform constraints, and technical feasibility.
+Validate one real dataset and consuming workflow; capture representative multi-hop queries; define provenance, identity, literal, duplicate/conflict, and import semantics; compare a relational recursive-query baseline and an established graph/RDF alternative where appropriate. Run a small Clojure feasibility spike only after the fixture and semantics are defined. Keep Python ingestion behind a language-neutral boundary unless a direct bridge is justified.
 
-Exit: evidence-backed G0 decision for each candidate: Accept for G1, Narrow and re-discover, Replace technology, or Defer/stop. Select the first implementation project by comparing user value, learning payoff, delivery risk, dependencies, maintenance cost, and reuse potential—not by language variety.
+G0 exit: accepted dataset/query fixture, alternatives comparison, explicit graph semantics, bounded traversal/import tests, reproducible measurements, and agreed standalone success criteria.
 
-## Candidate project tracks
+Detailed plan: [Knowledge Graph Engine priority track](PRIORITY_TRACKS.md#track-a--knowledge-graph-engine).
 
-### DevOps Automation Engine
-Candidate: safe local pipeline runner with typed step contracts, configuration validation, dry-run, bounded execution, and clear logs.
-G0 focus: demonstrate a meaningful advantage over Make/Taskfile/ordinary scripts without rebuilding CI infrastructure.
+### Priority 2 — Image Compute Engine
 
-### Business Rule Engine
-Candidate: explainable rule evaluation with deterministic fixtures, rule versioning, and a narrow host adapter.
-G0 focus: compare Prolog against host-language code and simpler expression/decision-table alternatives using a real policy fixture set.
+Identify and profile a real Python image-processing bottleneck; choose one or two kernels only after comparing NumPy, Pillow, OpenCV, Numba, Cython, and relevant Rust crates. Define pixel/buffer semantics, implement equivalent Python and safe Rust references, and validate the PyO3 ownership/GIL/error boundary. Measure end-to-end performance including copies, allocations, and FFI overhead.
 
-### Distributed Compute Lab
-Candidate: supervised single-node workers with explicit backpressure, delivery semantics, fault handling, and graceful shutdown.
-G0 focus: select a representative job workload and compare OTP with a bounded process-pool baseline; calculator-only evidence is insufficient.
+G0 exit: representative workload, golden fixtures, fair baseline, tested buffer contract, reproducible end-to-end benefit, and a clean wheel build for the declared initial target.
 
-### Knowledge Graph Engine
-Candidate: immutable triple/query primitives, import validation, bounded traversal, and provenance-aware results.
-G0 focus: prove a real dataset/query need against SQL recursive queries or an existing graph library; do not assume a custom graph database.
+Detailed plan: [Image Compute Engine priority track](PRIORITY_TRACKS.md#track-b--image-compute-engine).
 
-### Image Compute Engine
-Candidate: focused Rust kernels exposed through a small Python API.
-G0 focus: profile a real Python bottleneck and compare equivalent end-to-end behavior against NumPy/Pillow/OpenCV/Numba/Cython alternatives.
+## Remaining candidate tracks
 
-### Embedded Real-Time Controller
-Candidate: one-board sensor-to-actuator demonstrator with bounded queues and verified fault states.
-G0 focus: identify board, peripherals, safe-state behavior, measurement equipment, and toolchain support before selecting C/Rust or an RTOS.
+DevOps Automation Engine, Business Rule Engine, Distributed Compute Lab, and Embedded Real-Time Controller remain documented but are deferred from active implementation priority. Their discovery records remain valid starting points if the focus is reassessed.
+
+## Phase 1 — Standalone implementation
+
+After G0 acceptance, approve a bounded brief and implementation milestone for each project independently. Require code, tests, documentation, reproducible build instructions, security/resource limits, and verification evidence for every milestone.
 
 ## Cross-project composition
 
